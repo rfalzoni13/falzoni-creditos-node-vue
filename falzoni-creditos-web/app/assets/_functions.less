@@ -1,0 +1,182 @@
+// Mixin para centralizar com flexbox
+.flex-center() {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Mixin para flex column
+.flex-column() {
+  display: flex;
+  flex-direction: column;
+}
+
+// Mixin para mobile
+.mobile(@rules) {
+  @media (max-width: 768px) {
+    @rules();
+  }
+}
+
+// Mixin para tablet
+.tablet(@rules) {
+  @media (min-width: 769px) and (max-width: 1024px) {
+    @rules();
+  }
+}
+
+// Mixin para desktop
+.desktop(@rules) {
+  @media (min-width: 1025px) {
+    @rules();
+  }
+}
+
+// Mixin para sombra de card
+.card-shadow() {
+  box-shadow: @shadow-md;
+  border-radius: @border-radius-md;
+  background: @background-primary;
+  padding: @padding-md;
+}
+
+// Mixin para estilo de botão
+.button-style(@bg-color: @primary-color; @text-color: #fff) {
+  background-color: @bg-color;
+  color: @text-color;
+  border: none;
+  border-radius: @border-radius-sm;
+  padding: @padding-sm @padding-md;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+// Mixin para container centralizado
+.container-centered() {
+  max-width: 500px;
+  margin: 100px auto auto;
+  padding: @padding-lg;
+}
+
+// Mixin para container full width
+.container-full-width() {
+  width: 100%;
+}
+
+// Mixin para flex row
+.flex-row() {
+  display: flex;
+  flex-direction: row;
+}
+
+// Mixin para estilo de card
+.card-style() {
+  .card-shadow();
+  background: @background-primary;
+  border-radius: @border-radius-md;
+  padding: @padding-lg;
+  margin-bottom: @margin-md;
+}
+
+// Mixin para container de formulário
+.form-container() {
+  display: flex;
+  flex-direction: column;
+  gap: @spacing-md;
+}
+
+// Mixin para campo de formulário
+.form-field() {
+  width: 100%;
+  margin-bottom: @margin-md;
+}
+
+// Mixin para estilo de fonte
+.font-style(@size: @font-size-md; @weight: @font-weight-normal; @color: @primary-color) {
+  font-size: @size;
+  font-weight: @weight;
+  color: @color;
+}
+
+// Mixin para estilo de título
+.title-style() {
+  .font-style(@font-size-xl; @font-weight-semibold; @text-primary);
+}
+
+// Mixin para estilo de subtítulo
+.subtitle-style() {
+  .font-style(@font-size-md; @font-weight-normal; @text-secondary);
+}
+
+// Mixin para elevação/sombra
+.elevation(@level) {
+  & when (@level = 'sm') {
+    box-shadow: @shadow-sm;
+  }
+  & when (@level = 'lg') {
+    box-shadow: @shadow-lg;
+  }
+  & when (@level = 'md') {
+    box-shadow: @shadow-md;
+  }
+}
+
+// Mixin para cabeçalho de tabela
+.table-header-style() {
+  background-color: @background-light;
+  font-weight: @font-weight-semibold;
+  color: @text-primary;
+  border-bottom: 2px solid @border-color;
+}
+
+// Mixin para tabela com linhas zebradas
+.table-striped() {
+  &:nth-child(even) {
+    background-color: @background-light;
+  }
+}
+
+// Mixin para hover em linha de tabela
+.table-row-hover() {
+  &:hover {
+    background-color: fade(@primary-color, 5%);
+  }
+}
+
+// Mixin para estilo de célula de tabela
+.table-cell-style() {
+  padding: @padding-sm;
+  border-bottom: 1px solid @border-light;
+}
+
+.color-test(@color) {
+  color: @color;
+}
+
+// Mixin para responsividade
+.respond-to(@breakpoint; @rules) {
+  & when (@breakpoint = sm) {
+    @media (max-width: 576px) {
+      @rules();
+    }
+  }
+  & when (@breakpoint = md) {
+    @media (max-width: 768px) {
+      @rules();
+    }
+  }
+  & when (@breakpoint = lg) {
+    @media (max-width: 992px) {
+      @rules();
+    }
+  }
+  & when (@breakpoint = xl) {
+    @media (max-width: 1200px) {
+      @rules();
+    }
+  }
+}
